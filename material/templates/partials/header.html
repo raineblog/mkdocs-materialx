@@ -45,15 +45,13 @@
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
     {% endif %}
-    {% if "materialx/search" in config.plugins %}
-      {% set search = config.plugins["materialx/search"] | attr("config") %}
-      {% if search.enabled %}
-        <label class="md-header__button md-icon" for="__search">
-          {% set icon = config.theme.icon.search or "octicons/search-24" %}
-          {% include ".icons/" ~ icon ~ ".svg" %}
-        </label>
-        {% include "partials/search.html" %}
-      {% endif %}
+    {% if "search" in config.plugins %}
+      {% set search = config.plugins.search %}
+      <label class="md-header__button md-icon" for="__search">
+        {% set icon = config.theme.icon.search or "octicons/search-24" %}
+        {% include ".icons/" ~ icon ~ ".svg" %}
+      </label>
+      {% include "partials/search.html" %}
     {% endif %}
     {% if config.repo_url %}
       <div class="md-header__source">
